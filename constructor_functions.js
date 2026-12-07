@@ -71,7 +71,7 @@ console.log('Jack age:', jack.calcAge());
 
 // Prototype object present in Person constructor function is equal to the prototype objects present
 // in the objects created out of it BUT __proto__ in Person constructor function is 
-// not equal to prototype of Person constructor function.
+// not equal to its prototype of Person constructor function.
 
 
 console.log(Person.prototype.isPrototypeOf(jonas)); // returns true  || jonas.__proto__ === Person.prototype
@@ -92,11 +92,9 @@ console.log(jonas.hasOwnProperty('species'));
 
 // Prototypal Inheritance on Built-in objects
 
-console.log(jonas.__proto__);
-// Object.prototype (top of prototype chain)
-console.log(jonas.__proto__.__proto__);
-// prototype of Object is null
-console.log(jonas.__proto__.__proto__.__proto__);
+console.log(jonas.__proto__); // Person.prototype
+console.log(jonas.__proto__.__proto__); // Object.prototype (top of prototype chain)
+console.log(jonas.__proto__.__proto__.__proto__); // prototype of Object is null
 
 // constructor of Person prototype points back at Person
 console.dir(Person.prototype.constructor);
